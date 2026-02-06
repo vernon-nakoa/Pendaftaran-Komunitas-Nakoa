@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>NAKOA Form</title>
+
+        <style>
+            :root {
+                --ungu: #5b2b82;
+            }
+
+            body {
+                margin: 0;
+                font-family: Arial, sans-serif;
+                background: #f4f0fa;
+                scroll-behavior: smooth;
+                padding-top: 4px;
+            }
+            .menu {
+                display: flex;
+                gap: 30px;
+                align-items: center;
+                font-size: 20px;
+            }
+            /* NAVBAR */
+            nav {
+                background: #fff;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 15px 40px;
+                box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+                position: sticky;
+                top: 0;
+                z-index: 10;
+                backdrop-filter: blur(6px);
+            }
+
+            nav img {
+                height: 60px;
+                margin: 0;
+            }
+            nav a {
+                text-decoration: none;
+                color: #333;
+                font-weight: 600;
+            }
+            html {
+                scroll-behavior: smooth;
+            }
+            nav a:hover {
+                color: var(--ungu)
+            }
+            
+            /* HERO */
+            .hero {
+            min-height: 90vh;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background-image:
+                linear-gradient(
+                135deg,
+                rgba(91,43,130,0.85),
+                rgba(0,0,0,0.5)
+                ),
+                url("./bgbaru.jpg");
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            }
+            .hero-content {
+                max-width: 700px;
+                animation: fadeUp 1.2s ease;
+            }
+            .hero h1 {
+                font-size: 48px;
+                margin-bottom: 10px;
+                font-weight: 800;
+            }
+            .hero p {
+                font-size: 18px;
+                opacity: 0.9;
+                margin-bottom: 25px;
+            }
+            .hero .btn {
+                display: inline-block;
+                background: #fff;
+                color: var(--ungu);
+                padding: 14px 30px;
+                border-radius: 30px;
+                font-weight: bold;
+                text-decoration: none;
+                transition: 0.3s;
+            }
+            .hero .btn:hover {
+                background: var(--ungu);
+                color: white;
+            }
+
+            /* FORM SECTION */
+            section {
+                max-width: 800px;
+                margin: 30px auto;
+                scroll-margin-top: 90px;
+            }
+            h2 {
+                color: var(--ungu);
+                text-align: center; 
+                font-weight: bold;
+                margin-bottom: 20px;
+                display: block;
+            }
+            label {
+                display: block;
+                margin-top: 15px;
+                font-weight: bold;
+            }
+            
+            input,
+            select,
+            textarea,
+            button {
+                width: 100%;
+                padding: 12px;
+                margin-top: 10px;
+                border-radius: 6px;
+                border: 1px solid #ccc;
+                box-sizing: border-box;
+             
+            }
+
+                input[type="checkbox"] {
+                width: auto;        /* jangan 100% */
+                display: inline-block;
+                margin: 0;
+                }
+
+            .card {
+                display: flex;
+                flex-direction: column;
+                gap:30px;
+                background: #fff;
+                padding: 30px 40px;
+                border-radius: 14px;
+                box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            } 
+
+            .card-content {
+                display: flex;
+                flex-direction: column;
+                }
+
+            .card-title{
+                width:300px;          
+                white-space: nowrap;  
+                font-weight:bold;
+                color:var(--ungu);
+                font-size:18px;
+            }
+            .card:hover {
+                transform: translateY(-4px);
+                transition: 0.3s;
+                box-shadow: 0 12px 28px rgba(91,43,130,0.25);
+            }
+
+            /* balikin checkbox normal */
+            input[type="checkbox"] {
+                width: auto;
+                margin: 0;
+            }
+
+            /* baris persetujuan */
+            .agree {
+                display: flex;
+                align-items: flex-start;   /* ⬅️ rata kiri atas */
+                justify-content: flex-start;
+                gap: 10px;
+                margin-top: 25px;
+                font-size: 14px;
+            }
+
+            /* teks */
+            .agree label {
+                font-weight: normal;
+                line-height: 1.4;
+            }
+
+            /* biar kotak agak turun dikit biar sejajar visual */
+            .agree input[type="checkbox"] {
+                margin-top: 18px;
+            }
+
+            .reveal {
+                opacity: 0;
+                transform: translateY(50px) scale(0.95);
+                transition: all 0.9s cubic-bezier(0.25, 0.8, 0.25, 1);
+            }
+            .reveal.show {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            .no-js .reveal {
+                opacity: 1;
+                transform: none;
+            }
+
+            .reveal.delay-1 { transition-delay: .1s; }
+            .reveal.delay-2 { transition-delay: .2s; }
+            .reveal.delay-3 { transition-delay: .3s; }
+            .reveal.delay-4 { transition-delay: .4s; }
+            
+            #progress-container {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 4px;
+                background: #ddd;
+                z-index: 9;
+            }
+            #progress-bar {
+                height: 100%;
+                width: 0%;
+                background: var(--ungu);
+                transition: width 0.1s linear;
+                box-shadow: 0 0 10px rgba(9,43,130,0.6);
+            }
+            
+            @keyframes fadeUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(40px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            @media (max-width: 768px) {
+                nav {
+                    padding: 10px 16px;
+                    flex-direction: row;
+                }
+                nav img {
+                    height: 42px;
+                }
+                .menu {
+                    display: none;
+                }
+                .hero {
+                    height: auto;
+                    min-height: 80vh;
+                    padding: 30px 20px;
+                }
+                .hero h1 { font-size: 30px; }
+                .hero p { font-size: 15px; }
+                section { margin: 20px 12px; }
+                .card {
+                    padding: 22px 18px;
+                    gap: 20px;
+                }
+                h2 { font-size: 22px; }
+                input,
+                select,
+                textarea { font-size: 14px; }
+                .agree { font-size: 13px; }
+            }
+        </style>
+    </head>
+
+    <body class="no-js">
+        <!-- NAVBAR -->
+        <nav>
+            <img src="logo.png" alt="Logo Nakoa">
+            <div class="menu">
+                <a href="#profil">Profil</a>
+                <a href="#kontak">Kontak</a>
+                <a href="#anggota">Anggota</a>
+                <a href="#kolaborasi">Kolaborasi</a>
+                <a href="#lampiran">Lampiran</a>
+            </div>
+        </nav>
+        <div id="progress-container">
+            <div id="progress-bar"></div>
+        </div>
+
+        <!-- HERO BARU -->
+         <div class="hero">
+            <div class="hero-content">
+                <h1>Kolaborasi Bersama NAKOA</h1>
+                <p>
+                    Daftarkan komunitas dan bangun kolaborasi kreatif, 
+                    event seru, dan impact yang lebih luas bersama kami.
+                </p>
+                <a href="#profil" class="btn">Daftar Sekarang</a>
+            </div>
+         </div>
+
+         <form id="nakoaForm" onsubmit="event.preventDefault(); kirimForm();">
+        <!-- PROFIL -->
+         <section id="profil">
+            <div class="card reveal">
+                <h2>Profil Komunitas</h2>
+                <div class="card-content">
+            <label>Nama Komunitas</label>
+            <input type="text" name="nama_komunitas">
+
+            <label>Kota / Domisili</label>
+            <input type="text" name="kota">
+
+            <label>Tahun Berdiri</label>
+            <input type="text" name="tahun_berdiri">
+
+          <label>Kategori</label>
+            <select id="kategori" name="kategori" onchange="cekKategori()">
+            <option value="">-- Pilih --</option>
+            <option>Hobi</option>
+            <option>Olahraga</option>
+            <option>Tech</option>
+            <option>Sosial</option>
+            <option>Edukasi</option>
+            <option value="lainnya">Lainnya...</option>
+            </select>
+
+            <input type="text"
+       id="kategoriLain"
+       name="kategori_lain"
+       placeholder="Tulis kategori lain..."
+       style="display:none; margin-top:8px;">
+
+                    <label for="deskripsi">Deskripsi Singkat</label>
+            <textarea
+                id="deskripsi"
+                name="deskripsi"
+                rows="3"
+                placeholder="Ceritakan secara singkat komunitas kamu"
+                spellcheck="false"
+            ></textarea>
+            </div>
+            </div>
+         </section>
+
+         <section id="kontak">
+            <div class="card reveal">
+                <h2>Kontak dan Sosial Media</h2>
+                <div class="card-content">
+            <label>Nama PIC </label>
+            <input type="text" name="nama_pic">
+
+            <label>Jabatan PIC </label>
+            <input type="text" name="jabatan_pic">
+
+            <label> Nomor WhatsApp</label>
+            <input type="tel" name="whatsapp">
+
+            <label>Email</label>
+            <input type="Email" name="email">
+
+            <label>Link Sosial Media</label>
+            <input type="text" name="instagram">
+            </div>
+            </div>
+         </section>
+        
+         <section id="anggota">
+            <div class="card reveal">
+                <h2>Anggota dan Kegiatan</h2>
+                <div class="card-content">
+            <label>Jumlah Anggota Aktif</label>
+            <input type="range" id="range" min="0" max="100" value="0" name="jumlah_anggota">
+            <p id="hasil">0 orang</p>
+
+            <label>Dominan Anggota</label>
+            <select name="dominan_anggota">
+                <option>Pelajar</option>
+                <option>Mahasiswa</option>
+                <option>Pekerja</option>
+                <option>Wirausaha</option>
+            </select>
+
+            <label>Frekuensi Kegiatan</label>
+            <select name="frekuensi">
+                <option>Mingguan</option>
+                <option>Bulanan</option>
+                <option>Occasionally</option>
+            </select>
+
+            <label>Jenis Kegiatan Utama</label>
+                <input
+                type="text"
+                id="lainnyaInput"
+                name="jenis_kegiatan_lain"
+                placeholder="Tulis kegiatan lain..."
+                style="display:none; margin-top:8px;">
+
+
+            <input type="text" id="lainnyaInput" placeholder="Tulis kegiatan lain..." style="display:none; margin-top:8px;">
+            </div>
+            </div>
+            </section>
+
+            <section id="kolaborasi">
+                <div class="card reveal">
+                    <h2>Kolaborasi dengan NAKOA</h2>
+
+                    <div class="card-content">
+
+                <label for="alasan">Alasan Bergabung</label>
+                <textarea
+                    id="alasan"
+                    name="alasan"
+                    rows="3"
+                    placeholder="Kenapa ingin berkolaborasi?"
+                    spellcheck="false"
+                ></textarea>
+
+                <label>Bentuk Kolaborasi yang Diinginkan</label>
+             <input
+                type="text"
+                id="kolaborasiLain"
+                name="bentuk_kolaborasi_lain"
+                placeholder="Tulis bentuk lain..."
+                style="display:none; margin-top:8px;">
+
+
+                <label>Kontribusi untuk NAKOA</label>
+                <input type="text" placeholder="Contoh: Publikasi, Relawan, Konten" name="kontribusi">
+                </div>
+            </section>
+
+            <section id="lampiran">
+               <div class="card reveal">
+                <h2>Lampiran dan Persetujuan</h2>
+                <div class="card-content">
+                <label>Upload Logo Komunitas</label>
+                <input type="file" name="logo">
+
+                <label>Upload Proposal / Profil Komunitas</label>
+                <input type="file" name="proposal">
+
+                <div class="agree">
+                <input type="checkbox" id="setuju">
+                <label for="setuju">
+                    Saya setuju data digunakan untuk keperluan kolaborasi NAKOA
+                </label>
+                </div>
+                <button type="submit" style="margin-top: 15px; padding: 10px 20px; width: auto;">Kirim Pendaftaran</button>
+                </div>
+                </div>
+            </section>
+    <script>
+/* ================= RANGE JUMLAH ANGGOTA ================= */
+const range = document.getElementById("range");
+const hasil = document.getElementById("hasil");
+
+range.addEventListener("input", () => {
+  hasil.textContent = range.value + " orang";
+});
+
+/* ================= KATEGORI LAINNYA ================= */
+function cekKategori() {
+  const select = document.getElementById("kategori");
+  const input = document.getElementById("kategoriLain");
+  input.style.display = select.value === "lainnya" ? "block" : "none";
+}
+
+/* ================= JENIS KEGIATAN LAINNYA ================= */
+function cekLainnya() {
+  const select = document.getElementById("jenisKegiatan");
+  const input = document.getElementById("lainnyaInput");
+  input.style.display = select.value === "lainnya" ? "block" : "none";
+}
+
+/* ================= KOLABORASI LAINNYA ================= */
+function cekKolaborasi() {
+  const select = document.getElementById("bentukKolaborasi");
+  const input = document.getElementById("kolaborasiLain");
+  input.style.display = select.value === "lainnya" ? "block" : "none";
+}
+
+/* ================= ANIMASI REVEAL ================= */
+const reveals = document.querySelectorAll(".reveal");
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("show");
+    }
+  });
+}, { threshold: 0.2 });
+
+reveals.forEach(el => observer.observe(el));
+
+/* ================= PROGRESS BAR ================= */
+const progressBar = document.getElementById("progress-bar");
+window.addEventListener("scroll", () => {
+  const scrollTop = window.scrollY;
+  const docHeight = document.body.scrollHeight - window.innerHeight;
+  const progress = (scrollTop / docHeight) * 100;
+  progressBar.style.width = progress + "%";
+});
+
+document.body.classList.remove("no-js");
+
+/* ================= FORM SUBMIT ================= */
+const scriptURL = "https://script.google.com/macros/s/AKfycbzpeXdzw8hsUJYU1FDw56oVZee0tRBUSoF4yZdrJ5Ru9Gw-O8XTOOu2MAXUoxpV_r6tog/exec";
+async function kirimForm() {
+  try {
+    const form = document.getElementById("nakoaForm");
+
+    if (!document.getElementById("setuju").checked) {
+      alert("Harap setujui persyaratan terlebih dahulu.");
+      return;
+    }
+
+   const formData = {
+  nama_komunitas: form.nama_komunitas.value,
+  kota: form.kota.value,
+  tahun_berdiri: form.tahun_berdiri.value,
+
+  kategori:
+    form.kategori.value === "lainnya"
+      ? form.kategori_lain.value
+      : form.kategori.value,
+
+  deskripsi: form.deskripsi.value,
+  nama_pic: form.nama_pic.value,
+  jabatan_pic: form.jabatan_pic.value,
+  whatsapp: form.whatsapp.value,
+  email: form.email.value,
+  instagram: form.instagram.value,
+  jumlah_anggota: form.jumlah_anggota.value,
+  dominan_anggota: form.dominan_anggota.value,
+  frekuensi: form.frekuensi.value,
+
+  jenis_kegiatan:
+    form.jenis_kegiatan.value === "lainnya"
+      ? form.jenis_kegiatan_lain.value
+      : form.jenis_kegiatan.value,
+
+  alasan: form.alasan.value,
+
+  bentuk_kolaborasi:
+    form.bentuk_kolaborasi.value === "lainnya"
+      ? form.bentuk_kolaborasi_lain.value
+      : form.bentuk_kolaborasi.value,
+
+  kontribusi: form.kontribusi.value,
+
+  logo: form.logo.files[0]
+    ? await toBase64(form.logo.files[0])
+    : null,
+
+  proposal: form.proposal.files[0]
+    ? await toBase64(form.proposal.files[0])
+    : null
+};
+
+
+   const res = await fetch(scriptURL, {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify(formData)
+});
+
+const result = await res.json();
+
+if (result.status !== "success") {
+  throw new Error(result.msg || "Gagal");
+}
+
+    alert("Pendaftaran berhasil!");
+    form.reset();
+
+  } catch (err) {
+    console.error(err);
+    alert("Terjadi error saat mengirim data.");
+  }
+}
+
+function toBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.readAsDataURL(file);
+
+    reader.onload = () => {
+      resolve({
+        name: file.name,
+        type: file.type,
+        data: reader.result.split(",")[1]
+      });
+    };
+
+    reader.onerror = error => reject(error);
+  });
+}
+    </script>
+    </form>
+</body>
+</html>
